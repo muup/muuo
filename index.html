@@ -1,66 +1,588 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <title>Cosmic Sinner</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Last Drop ☠</title>
+    <!-- Google Fonts: Bangers (Jinx graffiti feel) + Special Elite (typewriter) + Outfit (body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Special+Elite&family=Outfit:wght@300;400;600;700&family=Permanent+Marker&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/boxicons@2.1.4/css/boxicons.min.css">
 </head>
-<body> 
-    <!--MAKE A LOGIN FORM -->
-    <div class="container">
-        <div class="curved-shape "></div>
-        <div class="curved-shape2"></div>
+<body>
 
-    <div class="form-box Login">
-        <h2 class="animation" style="--d:0;--S:21">Login</h2>
-        <form action="#">
-            <div class="input-box animation" style="--d:1;--S:22">
-                <input type="text" required>
-                <label for="">Username</label>
-                <i class='bx bx-user'></i>
+    <!-- ===== JINX SPLASH SCREEN ===== -->
+    <div id="splash-screen">
+        <div class="splash-noise"></div>
+        <div class="splash-content">
+            <div class="splash-tag">☠ LOADING THE LAST DROP ☠</div>
+            <div class="splash-bomb-wrap">
+                <svg class="splash-bomb" viewBox="0 0 120 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="60" cy="85" r="48" fill="#1a0033" stroke="#ff2bff" stroke-width="3"/>
+                    <circle cx="60" cy="85" r="38" fill="none" stroke="rgba(255,43,255,0.2)" stroke-width="1"/>
+                    <path d="M60 37 Q70 18 88 22" stroke="#ff2bff" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+                    <path d="M87 23 Q102 16 106 28" stroke="#fffc00" stroke-width="3" stroke-linecap="round" fill="none" class="splash-fuse-active"/>
+                    <!-- Bolt / skull -->
+                    <text x="60" y="100" text-anchor="middle" font-size="42" fill="#ff2bff" font-family="Bangers" opacity="0.8">☠</text>
+                </svg>
+                <div class="splash-timer" id="splash-timer">3</div>
             </div>
-            <div class="input-box animation" style="--d:2;--S:23">
-                <input type="password" required>
-                <label for="">Password</label>
-                <i class='bx bxs-lock-alt' ></i>
+            <div class="splash-subtitle" id="splash-subtitle">igniting the undercity...</div>
+            <div class="splash-bars">
+                <div class="splash-bar"></div>
+                <div class="splash-bar"></div>
+                <div class="splash-bar"></div>
             </div>
-            <div class="input-box animation" style="--d:3;--S:24">
-            <button class="btn" type="submit">login</button>
         </div>
-        <div class="regi-link animation" style="--d:4;--S:25">
-            <p>Don't have an account ? <a href="#" class="SignUpLink">Sign Up </a></p>
-        </div>
-    </form>
     </div>
-    <div class="info-content Login">
-        <h2 class="animation" style="--d:0;--S:20">WELCOME BACK!</h2>
-        <p class="animation" style="--d:1;--S:21">hellooooooo motherfuckers!!!!!!</p>
-    </div>
-    <div class="form-box Register">
-        <h2 class="animation" style="--li:17;--S:0;">Register</h2>
-        <form action="#">
-            <div class="input-box animation" style="--li:18;--S:1;">
-                <input type="email" required="">
-                <label for="">Email</label>
-                <i class='bx bx-envelope'></i>            </div>
-            <div class="input-box animation" style="--li:19;--S:2;">
-                <input type="password" required>
-                <label for="">Password</label>
-                <i class='bx bxs-lock-alt' ></i>
+
+    <!-- Canvas for click particles -->
+    <canvas id="particle-canvas"></canvas>
+
+    <!-- Animated graffiti noise overlay -->
+    <div class="noise-overlay"></div>
+
+    <!-- Floating sparks -->
+    <div class="spark" style="left:5%;top:20%;animation-delay:0s;"></div>
+    <div class="spark" style="left:15%;top:80%;animation-delay:0.5s;"></div>
+    <div class="spark" style="left:75%;top:10%;animation-delay:1.2s;"></div>
+    <div class="spark" style="left:90%;top:60%;animation-delay:0.8s;"></div>
+    <div class="spark" style="left:50%;top:40%;animation-delay:2s;"></div>
+    <div class="spark" style="left:30%;top:55%;animation-delay:1.7s;"></div>
+
+    <div class="app-container">
+
+        <!-- Navigation — Jinx style: Scratched metal bar with graffiti tags -->
+        <header class="jinx-nav">
+            <div class="logo" id="logo-bomb-btn">
+                <!-- Custom hand-drawn bomb SVG instead of icon -->
+                <svg class="logo-bomb" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="20" cy="22" r="14" fill="#1a0a1a" stroke="#ff2bff" stroke-width="2.5"/>
+                    <path d="M20 8 Q24 2 30 4" stroke="#ff2bff" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+                    <path d="M29 5 Q34 3 36 7" stroke="#fffc00" stroke-width="2" stroke-linecap="round" fill="none"/>
+                    <circle cx="20" cy="22" r="4" fill="#ff2bff" opacity="0.5"/>
+                    <text x="20" y="27" text-anchor="middle" font-size="10" fill="#fff" font-family="Bangers">☠</text>
+                </svg>
+                <span class="logo-text">THE LAST<br><span class="logo-accent">DROP</span></span>
             </div>
-            <div class="input-box animation" style="--li:20;--S:3;">
-            <button class="btn" type="submit">Register</button>
+            <nav>
+                <a href="#menu" class="nav-link" data-label="menu">[ THE GOODS ]</a>
+                <a href="#booking" class="nav-link" data-label="book">[ CLAIM A SEAT ]</a>
+                <button class="cart-btn jinx-btn" id="cartToggle">
+                    <!-- Custom SVG bag with explosion marks -->
+                    <span class="cart-icon-wrap">
+                        <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M6 7h16l-2 14H8L6 7Z" fill="none" stroke="#ff2bff" stroke-width="2"/>
+                            <path d="M10 7V5a4 4 0 0 1 8 0v2" stroke="#ff2bff" stroke-width="2" fill="none"/>
+                            <text x="14" y="17" text-anchor="middle" font-size="7" fill="#ff2bff" font-family="Bangers">BOOM</text>
+                        </svg>
+                    </span>
+                    <span class="cart-count">0</span>
+                </button>
+            </nav>
+        </header>
+
+        <!-- ===== TICKER BANNER ===== -->
+        <div class="ticker-wrap" id="ticker-wrap">
+            <div class="ticker-track">
+                <span class="ticker-item">⚡ TODAY'S SPECIAL: SHIMMER LATTE — 20% OFF ⚡</span>
+                <span class="ticker-item">☠ NO SNITCHING ON THE PREMISES ☠</span>
+                <span class="ticker-item">⚡ HEXCORE ESPRESSO NOW WITH EXTRA VOLTAGE ⚡</span>
+                <span class="ticker-item">💣 OPEN SINCE JINX BLEW THE DOOR OFF ⏤ EVERY DAY 7AM–LATE 💣</span>
+                <span class="ticker-item">⚡ FREE REFILL IF YOU SURVIVE THE FIRST ONE ⚡</span>
+                <span class="ticker-item">☠ WARNING: MANAGEMENT NOT RESPONSIBLE FOR EXPLOSIONS ☠</span>
+                <span class="ticker-item">⚡ NEW: ENFORCER CROISSANT NOW AVAILABLE. ENFORCERS NOT WELCOME. ⚡</span>
+                <span class="ticker-item">💥 ZAUN'S ONLY COFFEE SHOP WITH A BOMB RATING OF 5/5 💥</span>
+                <!-- Duplicate for seamless loop -->
+                <span class="ticker-item">⚡ TODAY'S SPECIAL: SHIMMER LATTE — 20% OFF ⚡</span>
+                <span class="ticker-item">☠ NO SNITCHING ON THE PREMISES ☠</span>
+                <span class="ticker-item">⚡ HEXCORE ESPRESSO NOW WITH EXTRA VOLTAGE ⚡</span>
+                <span class="ticker-item">💣 OPEN SINCE JINX BLEW THE DOOR OFF ⏤ EVERY DAY 7AM–LATE 💣</span>
+                <span class="ticker-item">⚡ FREE REFILL IF YOU SURVIVE THE FIRST ONE ⚡</span>
+                <span class="ticker-item">☠ WARNING: MANAGEMENT NOT RESPONSIBLE FOR EXPLOSIONS ☠</span>
+                <span class="ticker-item">⚡ NEW: ENFORCER CROISSANT NOW AVAILABLE. ENFORCERS NOT WELCOME. ⚡</span>
+                <span class="ticker-item">💥 ZAUN'S ONLY COFFEE SHOP WITH A BOMB RATING OF 5/5 💥</span>
+            </div>
         </div>
-        <div class="regi-link animation" style="--li:21;--S:4;">
-            <p>Don't have an account ? <a href="#" class="SignInLink">Sign In </a></p>
+
+        <main>
+            <!-- ===== HERO ===== -->
+            <section class="hero jinx-hero">
+                <div class="hero-graffiti-bg"></div>
+                <div class="hero-content reveal-up">
+                    <div class="hero-tag">⚡ JINX WAS HERE ⚡</div>
+                    <h1 class="hero-title">
+                        WELCOME TO<br>
+                        <span class="glitch-text" data-text="THE LAST DROP">THE LAST DROP</span>
+                    </h1>
+                    <p class="hero-subtitle" id="hero-subtitle-typewr">
+                        <span id="typewr-text"></span><span class="typewr-cursor">_</span>
+                    </p>
+                    <div class="hero-actions">
+                        <a href="#menu" class="jinx-btn primary-btn">
+                            <span>✦ SEE THE MENU ✦</span>
+                        </a>
+                        <button class="jinx-btn secondary-btn" onclick="document.getElementById('ai-barista-toggle').click()">
+                            <span>ASK THE ROBOT</span>
+                        </button>
+                    </div>
+                </div>
+                <!-- Decorative scratched corner elements -->
+                <div class="scratch-corner tl"></div>
+                <div class="scratch-corner tr"></div>
+                <div class="scratch-corner bl"></div>
+                <div class="scratch-corner br"></div>
+            </section>
+
+            <!-- ===== CONNECT & SAVE (Graffiti-tagged cards) ===== -->
+            <section class="section-wrap reveal-section" id="social-connect">
+                <div class="jinx-section-header">
+                    <span class="section-squiggle">~~~</span>
+                    <h2>CONNECT & <span class="accent-pink">BLOW UP</span> YOUR SAVINGS</h2>
+                    <p class="section-sub">link ur socials. get 10% off. don't be a coward.</p>
+                    <span class="section-squiggle">~~~</span>
+                </div>
+                <div class="social-cards">
+                    <div class="jinx-card social-card instagram">
+                        <div class="card-scratch-mark"></div>
+                        <!-- No boxicon: hand-drawn style SVG camera -->
+                        <div class="social-icon-wrap">
+                            <svg viewBox="0 0 40 40" fill="none">
+                                <rect x="5" y="5" width="30" height="30" rx="8" stroke="#E1306C" stroke-width="2.5" fill="none"/>
+                                <circle cx="20" cy="20" r="7" stroke="#E1306C" stroke-width="2.5" fill="none"/>
+                                <circle cx="29" cy="11" r="2" fill="#E1306C"/>
+                                <path d="M5 13 Q20 6 35 13" stroke="#E1306C" stroke-width="1" opacity="0.4"/>
+                            </svg>
+                        </div>
+                        <span class="social-label">INSTAGRAM</span>
+                        <button class="jinx-btn tag-btn" onclick="connectSocial('Instagram')">CONNECT ➜</button>
+                    </div>
+                    <div class="jinx-card social-card twitter">
+                        <div class="card-scratch-mark"></div>
+                        <!-- Bird-like chaos SVG -->
+                        <div class="social-icon-wrap">
+                            <svg viewBox="0 0 40 40" fill="none">
+                                <path d="M6 8 Q20 5 34 12 Q26 18 16 15 Q22 26 14 34 Q8 24 10 16 Q4 16 6 8Z" stroke="#1DA1F2" stroke-width="2" fill="none"/>
+                                <path d="M20 15 Q28 12 30 20" stroke="#1DA1F2" stroke-width="2" opacity="0.5"/>
+                            </svg>
+                        </div>
+                        <span class="social-label">TWITTER/X</span>
+                        <button class="jinx-btn tag-btn" onclick="connectSocial('Twitter')">CONNECT ➜</button>
+                    </div>
+                    <div class="jinx-card social-card spotify">
+                        <div class="card-scratch-mark"></div>
+                        <!-- Waves SVG for Spotify -->
+                        <div class="social-icon-wrap">
+                            <svg viewBox="0 0 40 40" fill="none">
+                                <circle cx="20" cy="20" r="15" stroke="#1ED760" stroke-width="2.5" fill="none"/>
+                                <path d="M10 16 Q20 12 30 16" stroke="#1ED760" stroke-width="2" fill="none"/>
+                                <path d="M12 21 Q20 17 28 21" stroke="#1ED760" stroke-width="2" fill="none"/>
+                                <path d="M14 26 Q20 22 26 26" stroke="#1ED760" stroke-width="2" fill="none"/>
+                            </svg>
+                        </div>
+                        <span class="social-label">SPOTIFY</span>
+                        <button class="jinx-btn tag-btn" onclick="connectSocial('Spotify')">CONNECT ➜</button>
+                    </div>
+                </div>
+                <div id="social-status" class="jinx-status hidden">
+                    <span>💥 CONNECTED! 10% OFF APPLIED TO YA CART 💥</span>
+                </div>
+            </section>
+
+            <!-- ===== MENU ===== -->
+            <section class="section-wrap reveal-section" id="menu">
+                <div class="jinx-section-header">
+                    <span class="section-squiggle">~~~</span>
+                    <h2>THE <span class="accent-blue">GOODS</span></h2>
+                    <p class="section-sub">crafted in the undercity. probably safe. maybe.</p>
+                    <span class="section-squiggle">~~~</span>
+                </div>
+                <div class="menu-grid" id="menu-container">
+                    <!-- Menu items generated by JS -->
+                </div>
+            </section>
+
+            <!-- ===== BOOKING ===== -->
+            <section class="section-wrap reveal-section" id="booking">
+                <div class="jinx-section-header">
+                    <span class="section-squiggle">~~~</span>
+                    <h2>CLAIM A <span class="accent-pink">SEAT</span></h2>
+                    <p class="section-sub">reserve ur spot. get a text. don't be late.</p>
+                    <span class="section-squiggle">~~~</span>
+                </div>
+                <div class="jinx-card booking-card">
+                    <div class="card-scratch-mark"></div>
+                    <form id="booking-form" class="booking-form">
+                        <div class="input-group">
+                            <label class="jinx-label">// YOUR NAME</label>
+                            <input type="text" id="book-name" class="jinx-input" required placeholder="e.g. powder...">
+                        </div>
+                        <div class="input-group">
+                            <label class="jinx-label">// PHONE (for the text bomb)</label>
+                            <input type="tel" id="book-phone" class="jinx-input" required placeholder="+1 234 567 8900">
+                        </div>
+                        <div class="input-group">
+                            <label class="jinx-label">// WHEN</label>
+                            <input type="datetime-local" id="book-time" class="jinx-input" required>
+                        </div>
+                        <div class="input-group">
+                            <label class="jinx-label">// HOW MANY VICTIMS</label>
+                            <select id="book-guests" class="jinx-input">
+                                <option>1 Loner</option>
+                                <option>2 Accomplices</option>
+                                <option>3-4 Crew</option>
+                                <option>Gang (5+)</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="jinx-btn primary-btn btn-full">
+                            <span>✦ PLANT THE RESERVATION ✦</span>
+                        </button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- ===== AI KNOWLEDGE (Admin) ===== -->
+            <section class="section-wrap reveal-section" id="knowledge">
+                <div class="jinx-section-header">
+                    <span class="section-squiggle">~~~</span>
+                    <h2>AI <span class="accent-blue">INTEL</span> UPLOAD</h2>
+                    <p class="section-sub">tell the robot what it needs to know. classified stuff.</p>
+                    <span class="section-squiggle">~~~</span>
+                </div>
+                <div class="jinx-card knowledge-card">
+                    <div class="card-scratch-mark"></div>
+                    <div class="input-group">
+                        <label class="jinx-label">// KNOWLEDGE DUMP</label>
+                        <textarea id="knowledge-base-input" class="jinx-input" rows="6" placeholder="e.g. Wi-Fi password is 'shimmer123'. We open at 7AM and close at 9PM..."></textarea>
+                    </div>
+                    <button class="jinx-btn secondary-btn btn-full" onclick="updateKnowledge()">
+                        <span>↯ UPLOAD INTEL ↯</span>
+                    </button>
+                    <p id="knowledge-status" class="jinx-status hidden">✦ INTEL UPLOADED SUCCESSFULLY ✦</p>
+                </div>
+            </section>
+
+            <!-- ===== JINX'S MANIFESTO ===== -->
+            <section class="section-wrap reveal-section" id="manifesto">
+                <div class="manifesto-layout">
+                    <!-- Left: graffiti art panel -->
+                    <div class="manifesto-art">
+                        <div class="manifesto-wall">
+                            <div class="graffiti-line g1">they called me crazy.</div>
+                            <div class="graffiti-line g2">i called it <span class="accent-pink">creativity.</span></div>
+                            <div class="graffiti-line g3">same thing.</div>
+                            <div class="graffiti-tag-big">POWDER</div>
+                            <div class="graffiti-arrow">→ WAS HERE ←</div>
+                            <!-- SVG chaotic scribbles -->
+                            <svg class="manifesto-scribble" viewBox="0 0 400 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M20 280 Q80 200 50 150 Q30 100 100 80 Q180 60 160 20" stroke="#ff2bff" stroke-width="2.5" stroke-linecap="round" opacity="0.4"/>
+                                <path d="M380 10 Q320 80 350 140 Q370 200 290 240 Q220 270 260 290" stroke="#00f0ff" stroke-width="2" stroke-linecap="round" opacity="0.3"/>
+                                <path d="M10 100 L40 80 L30 110 L60 90" stroke="#fffc00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.5"/>
+                                <circle cx="350" cy="60" r="15" stroke="#ff2bff" stroke-width="2" fill="none" opacity="0.4"/>
+                                <circle cx="350" cy="60" r="6" fill="#ff2bff" opacity="0.3"/>
+                                <path d="M60 240 Q120 200 100 260 Q80 300 140 280" stroke="#7b00ff" stroke-width="3" stroke-linecap="round" opacity="0.5"/>
+                                <!-- Tally marks -->
+                                <line x1="200" y1="250" x2="200" y2="290" stroke="#ff2bff" stroke-width="2" opacity="0.6"/>
+                                <line x1="210" y1="250" x2="210" y2="290" stroke="#ff2bff" stroke-width="2" opacity="0.6"/>
+                                <line x1="220" y1="250" x2="220" y2="290" stroke="#ff2bff" stroke-width="2" opacity="0.6"/>
+                                <line x1="230" y1="250" x2="230" y2="290" stroke="#ff2bff" stroke-width="2" opacity="0.6"/>
+                                <line x1="195" y1="270" x2="237" y2="270" stroke="#ff2bff" stroke-width="2" opacity="0.6"/>
+                                <!-- Stars and X marks -->
+                                <text x="300" y="180" font-size="24" fill="#fffc00" opacity="0.5" font-family="Bangers">★</text>
+                                <text x="30" y="200" font-size="18" fill="#00f0ff" opacity="0.4" font-family="Bangers">✕</text>
+                                <text x="180" y="100" font-size="14" fill="#ff2bff" opacity="0.5" font-family="Bangers">BOOM</text>
+                            </svg>
+                            <!-- Bomb doodles -->
+                            <div class="manifesto-bombs">
+                                <span>💣</span><span>💥</span><span>⚡</span><span>💣</span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Right: story text -->
+                    <div class="manifesto-text reveal-up">
+                        <div class="manifesto-label">// CLASSIFIED DOCUMENT — DO NOT READ //</div>
+                        <h2 class="manifesto-title">JINX'S<br><span class="accent-pink">MANIFESTO</span></h2>
+                        <div class="manifesto-body">
+                            <p>this bar belongs to <strong>nobody</strong>. and everybody. mostly me tho.</p>
+                            <p>i found it. i rebuilt it. i <em>exploded</em> the original build three times. the fourth one stuck.</p>
+                            <p>we serve coffee because <span class="accent-blue">shimmer</span> was getting expensive. and the enforcers kept showing up. coffee is legal. mostly.</p>
+                            <p>vander used to say <em>"the bar is always open."</em> i changed the sign. obviously.</p>
+                            <p class="manifesto-rule">rules:</p>
+                            <ul class="manifesto-rules">
+                                <li>no snitching</li>
+                                <li>no enforcers (unless buying)</li>
+                                <li>tip your barista or ELSE.</li>
+                                <li>if something explodes it was probably fine</li>
+                            </ul>
+                        </div>
+                        <div class="manifesto-sig">— <span class="accent-pink">jinx</span>, probably</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===== ZAUNITE SOUNDWAVES ===== -->
+            <section class="section-wrap reveal-section" id="soundwaves">
+                <div class="jinx-section-header">
+                    <span class="section-squiggle">~~~</span>
+                    <h2>ZAUNITE <span class="accent-pink">SOUNDWAVES</span></h2>
+                    <p class="section-sub">the soundtrack of the undercity. turn it up.</p>
+                    <span class="section-squiggle">~~~</span>
+                </div>
+                <!-- Animated equalizer bars -->
+                <div class="equalizer-wrap">
+                    <div class="eq-bar" style="--delay:0s; --h:40px; --color: var(--jinx-pink)"></div>
+                    <div class="eq-bar" style="--delay:0.1s; --h:70px; --color: var(--jinx-blue)"></div>
+                    <div class="eq-bar" style="--delay:0.2s; --h:55px; --color: var(--jinx-pink)"></div>
+                    <div class="eq-bar" style="--delay:0.05s; --h:80px; --color: var(--jinx-yellow)"></div>
+                    <div class="eq-bar" style="--delay:0.3s; --h:45px; --color: var(--jinx-blue)"></div>
+                    <div class="eq-bar" style="--delay:0.15s; --h:65px; --color: var(--jinx-pink)"></div>
+                    <div class="eq-bar" style="--delay:0.25s; --h:90px; --color: var(--jinx-purple)"></div>
+                    <div class="eq-bar" style="--delay:0.4s; --h:50px; --color: var(--jinx-blue)"></div>
+                    <div class="eq-bar" style="--delay:0.08s; --h:75px; --color: var(--jinx-pink)"></div>
+                    <div class="eq-bar" style="--delay:0.35s; --h:35px; --color: var(--jinx-yellow)"></div>
+                    <div class="eq-bar" style="--delay:0.18s; --h:85px; --color: var(--jinx-blue)"></div>
+                    <div class="eq-bar" style="--delay:0.45s; --h:60px; --color: var(--jinx-pink)"></div>
+                </div>
+                <!-- GALLERY -->
+                <div class="gallery-wrap">
+                    <!-- Main spotlight slot — JS cycles through images -->
+                    <div class="gallery-spotlight" id="gallery-spotlight">
+                        <img src="images/jinx_hero_bg.png" alt="The Last Drop" class="spotlight-img" id="spotlight-img">
+                        <div class="spotlight-overlay">
+                            <span class="spotlight-label" id="spotlight-label">// THE LAST DROP //</span>
+                            <div class="spotlight-controls">
+                                <button class="gallery-nav-btn" id="gallery-prev" aria-label="Previous">‹</button>
+                                <div class="gallery-dots" id="gallery-dots"></div>
+                                <button class="gallery-nav-btn" id="gallery-next" aria-label="Next">›</button>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Thumbnail strip -->
+                    <div class="gallery-strip" id="gallery-strip">
+                        <!-- filled by JS -->
+                    </div>
+                </div>
+                <!-- Spotify below -->
+                <div class="soundwave-spotify-wrap">
+                    
+                    <!-- Spinning Vinyl Record -->
+                    <div class="vinyl-container hidden" id="vinyl-container">
+                        <div class="vinyl-record spinning" id="vinyl-record">
+                            <div class="vinyl-grooves"></div>
+                            <img src="" alt="Album Art" class="vinyl-center-art" id="vinyl-art">
+                            <div class="vinyl-hole"></div>
+                        </div>
+                        <div class="vinyl-info">
+                            <div class="vinyl-label">NOW SPINNING</div>
+                            <div class="vinyl-track" id="vinyl-track">Song Name</div>
+                            <div class="vinyl-artist" id="vinyl-artist">Artist</div>
+                        </div>
+                    </div>
+
+                    <iframe class="spotify-frame" src="https://open.spotify.com/embed/album/21jF5jlMtzo94wbxmJ18aa?utm_source=generator&theme=0" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+                    
+                    <!-- Hacked Top Tracks Section -->
+                    <div id="spotify-top-tracks" class="top-tracks-container">
+                        <div class="top-tracks-header">
+                            <span class="glitch-icon">⚠</span> 
+                            <h3>YOUR BRAINWASH PLAYLIST (TOP TRACKS)</h3>
+                            <span class="glitch-icon">⚠</span>
+                        </div>
+                        <ul id="top-tracks-list" class="top-tracks-list">
+                            <li class="loading-tracks">Hacking Spotify mainframe...</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+
+
+        <!-- ===== SIDEBAR CART ===== -->
+        <aside class="jinx-sidebar" id="cart-sidebar">
+            <div class="sidebar-header">
+                <h3>☠ YOUR LOOT ☠</h3>
+                <button class="jinx-close-btn" id="cartClose">✕</button>
+            </div>
+            <div class="cart-items" id="cart-items-container">
+                <p class="empty-cart-msg">...nothing yet. you coward.</p>
+            </div>
+            <div class="sidebar-footer">
+                <div class="cart-summary">
+                    <div class="summary-line">
+                        <span>// SUBTOTAL</span>
+                        <span id="cart-subtotal">$0.00</span>
+                    </div>
+                    <div class="summary-line discount-line hidden" id="discount-line">
+                        <span>// LOYALTY BOMB (-10%)</span>
+                        <span id="cart-discount" class="accent-pink">-$0.00</span>
+                    </div>
+                    <div class="summary-line total-line">
+                        <span>// TOTAL DAMAGE</span>
+                        <span id="cart-total" class="accent-blue">$0.00</span>
+                    </div>
+                </div>
+                <div class="checkout-actions">
+                    <input type="tel" id="checkout-phone" class="jinx-input" placeholder="Phone for text confirmation">
+                    <button class="jinx-btn primary-btn btn-full" id="checkout-btn">
+                        <span>✦ DETONATE CHECKOUT ✦</span>
+                    </button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- ===== AI BARISTA WIDGET (Jinx themed) ===== -->
+        <div class="ai-widget">
+            <button class="ai-toggle-btn" id="ai-barista-toggle" title="Ask the Robot">
+                <!-- Custom robot skull SVG - no boxicons -->
+                <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="6" y="10" width="24" height="20" rx="6" fill="#1a0033" stroke="#ff2bff" stroke-width="2"/>
+                    <circle cx="13" cy="20" r="3" fill="#00f0ff"/>
+                    <circle cx="23" cy="20" r="3" fill="#00f0ff"/>
+                    <rect x="14" y="26" width="8" height="2" rx="1" fill="#ff2bff"/>
+                    <path d="M14 10V7a4 4 0 0 1 8 0v3" stroke="#ff2bff" stroke-width="2" fill="none"/>
+                    <circle cx="18" cy="5" r="2" fill="#ff2bff"/>
+                    <path d="M3 18 L6 18" stroke="#00f0ff" stroke-width="2"/>
+                    <path d="M30 18 L33 18" stroke="#00f0ff" stroke-width="2"/>
+                </svg>
+                <span class="ai-btn-label">ASK ME</span>
+            </button>
+            <div class="jinx-chat-panel hidden" id="ai-chat-panel">
+                <div class="chat-header">
+                    <div class="bot-info">
+                        <svg viewBox="0 0 28 28" fill="none" width="28" height="28">
+                            <rect x="4" y="8" width="20" height="16" rx="5" fill="#1a0033" stroke="#ff2bff" stroke-width="2"/>
+                            <circle cx="10" cy="16" r="2.5" fill="#00f0ff"/>
+                            <circle cx="18" cy="16" r="2.5" fill="#00f0ff"/>
+                            <rect x="10" y="20" width="8" height="2" rx="1" fill="#ff2bff"/>
+                            <path d="M10 8V6a4 4 0 0 1 8 0v2" stroke="#ff2bff" stroke-width="2" fill="none"/>
+                        </svg>
+                        <div>
+                            <h4>JINXBOT-9000</h4>
+                            <span class="status-online">// ONLINE & DANGEROUS</span>
+                        </div>
+                    </div>
+                    <button class="jinx-close-btn" id="ai-close">✕</button>
+                </div>
+                <div class="chat-messages" id="chat-messages">
+                    <div class="message bot">
+                        <div class="msg-bubble">heyyy~ ⚡ i'm jinxbot! what kinda brew ya want? or tell me something else. i'm bored and i have explosives.</div>
+                    </div>
+                </div>
+                <div class="chat-input-area">
+                    <button id="chat-mic" title="Voice Input (click to talk)">
+                        <!-- Custom mic SVG -->
+                        <svg viewBox="0 0 24 24" fill="none" width="20" height="20">
+                            <rect x="9" y="2" width="6" height="12" rx="3" stroke="#ff2bff" stroke-width="2" fill="none"/>
+                            <path d="M5 11a7 7 0 0 0 14 0" stroke="#ff2bff" stroke-width="2" fill="none"/>
+                            <line x1="12" y1="18" x2="12" y2="22" stroke="#ff2bff" stroke-width="2"/>
+                            <line x1="8" y1="22" x2="16" y2="22" stroke="#ff2bff" stroke-width="2"/>
+                        </svg>
+                    </button>
+                    <input type="text" id="chat-input" class="jinx-input chat-text-input" placeholder="type here u coward...">
+                    <button id="chat-send" class="chat-send-btn" title="Send">
+                        <!-- Custom arrow/explosion SVG -->
+                        <svg viewBox="0 0 24 24" fill="none" width="20" height="20">
+                            <path d="M3 12 L21 3 L14 12 L21 21 Z" fill="#00f0ff" stroke="#00f0ff" stroke-width="1"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
         </div>
-    </form>
+
+        <!-- ===== SMS PHONE SIMULATOR ===== -->
+        <div class="sms-simulator" id="sms-simulator">
+            <div class="jinx-phone">
+                <div class="phone-notch"></div>
+                <div class="phone-screen">
+                    <div class="phone-header">
+                        <span class="time">12:00</span>
+                        <div class="phone-icons">
+                            <!-- Custom wifi bars SVG -->
+                            <svg viewBox="0 0 16 16" width="14" fill="none">
+                                <rect x="2" y="10" width="2" height="4" fill="#ff2bff"/>
+                                <rect x="6" y="7" width="2" height="7" fill="#ff2bff"/>
+                                <rect x="10" y="4" width="2" height="10" fill="#ff2bff"/>
+                                <rect x="14" y="1" width="2" height="13" fill="#ff2bff" opacity="0.4"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="sms-app-header">
+                        <span>‹</span>
+                        <span class="contact-name">THE LAST DROP ☠</span>
+                        <span>ⓘ</span>
+                    </div>
+                    <div class="sms-messages" id="sms-messages-container"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Overlay -->
+        <div class="overlay" id="overlay"></div>
+
+        <!-- ===== FOOTER ===== -->
+        <footer class="jinx-footer">
+            <!-- SVG divider -->
+            <div class="footer-divider">
+                <svg viewBox="0 0 1200 40" fill="none" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M0 20 Q100 5 200 20 Q300 35 400 20 Q500 5 600 20 Q700 35 800 20 Q900 5 1000 20 Q1100 35 1200 20" stroke="#ff2bff" stroke-width="1.5" fill="none" opacity="0.4"/>
+                    <path d="M0 28 Q150 10 300 28 Q450 46 600 28 Q750 10 900 28 Q1050 46 1200 28" stroke="#00f0ff" stroke-width="1" fill="none" opacity="0.2"/>
+                    <text x="600" y="18" text-anchor="middle" font-size="12" fill="#ff2bff" font-family="Bangers" letter-spacing="6" opacity="0.5">× × × × × × × × × × × × × × × × × × × ×</text>
+                </svg>
+            </div>
+            <div class="footer-inner">
+                <!-- Brand -->
+                <div class="footer-brand">
+                    <svg class="footer-bomb" viewBox="0 0 40 40" fill="none">
+                        <circle cx="20" cy="22" r="14" fill="#1a0a1a" stroke="#ff2bff" stroke-width="2"/>
+                        <path d="M20 8 Q24 2 30 4" stroke="#ff2bff" stroke-width="2" stroke-linecap="round" fill="none"/>
+                        <path d="M29 5 Q34 3 36 7" stroke="#fffc00" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+                        <text x="20" y="27" text-anchor="middle" font-size="10" fill="#fff" font-family="Bangers">☠</text>
+                    </svg>
+                    <div>
+                        <div class="footer-title">THE LAST DROP</div>
+                        <div class="footer-tagline">jinx was here. probably still is.</div>
+                    </div>
+                </div>
+                <!-- Hours -->
+                <div class="footer-col">
+                    <div class="footer-col-title">// HOURS</div>
+                    <ul class="footer-list">
+                        <li>Mon – Fri: 7am – 10pm</li>
+                        <li>Sat – Sun: 8am – 12am</li>
+                        <li>Zaun-wide holidays: <span class="accent-pink">always open</span></li>
+                        <li>During explosions: <span class="accent-pink">depends</span></li>
+                    </ul>
+                </div>
+                <!-- Links -->
+                <div class="footer-col">
+                    <div class="footer-col-title">// NAVIGATE</div>
+                    <ul class="footer-list">
+                        <li><a href="#menu" class="footer-link">The Goods</a></li>
+                        <li><a href="#booking" class="footer-link">Claim a Seat</a></li>
+                        <li><a href="#manifesto" class="footer-link">Jinx's Manifesto</a></li>
+                        <li><a href="#soundwaves" class="footer-link">Zaunite Soundwaves</a></li>
+                    </ul>
+                </div>
+                <!-- Rules -->
+                <div class="footer-col">
+                    <div class="footer-col-title">// HOUSE RULES</div>
+                    <ul class="footer-list">
+                        <li>☠ no snitching</li>
+                        <li>☠ no enforcers (unless buying)</li>
+                        <li>☠ tip your barista</li>
+                        <li>☠ if it explodes, it was fine</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span class="footer-copy">© THE LAST DROP — ALL RIGHTS BLOWN UP</span>
+                <span class="footer-copy accent-pink">JINX WAS HERE ☠</span>
+            </div>
+        </footer>
     </div>
-    <div class="info-content Register">
-        <h2 class="animation" style="--li:17;--S:0;">WELCOME BACK!</h2>
-        <p class="animation" style="--li:18;--S:1;">hellooooooo motherfuckers!!!!!!</p>
-    </div>
-    </div>
+
     <script src="index.js"></script>
 </body>
 </html>
